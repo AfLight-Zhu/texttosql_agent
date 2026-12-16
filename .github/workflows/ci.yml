@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  offline-checks:
+    name: 语法编译与离线测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 语法编译检查（不导入外部依赖）
+        run: python -m compileall -q data-agent/app
+
+      - name: 离线单元测试（无需 Docker / MySQL / API Key）
+        run: python -m unittest discover -s data-agent/tests -v
