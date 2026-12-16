@@ -50,7 +50,14 @@ class ConfigTemplateTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIsNone(re.search(r"sk-[A-Za-z0-9]{16,}", text))
-        self.assertNotIn("Atguigu.123", text)
+        password_lines = [
+            line.strip()
+            for line in text.splitlines()
+            if line.strip().startswith("password:")
+        ]
+        self.assertTrue(password_lines)
+        for line in password_lines:
+            self.assertIn("REPLACE_WITH_", line)
         self.assertIn("REPLACE_WITH_YOUR_LLM_API_KEY", text)
         for section in (
             "db_meta:",
