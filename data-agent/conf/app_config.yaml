@@ -13,14 +13,14 @@ db_meta:
   host: localhost
   port: 3306
   user: atguigu
-  password: Atguigu.123
+  password: ${DB_META_PASSWORD:-change-me}
   database: meta
 
 db_dw:
   host: localhost
   port: 3306
   user: atguigu
-  password: Atguigu.123
+  password: ${DB_DW_PASSWORD:-change-me}
   database: dw
 
 qdrant:
@@ -42,7 +42,7 @@ es:
 
 llm:
   model_name: gpt-5.4
-  api_key: sk-Kfk7e1ySoIlR8K4Q390VYOSKnbp7JhRlghmDfjn8nJ8hsaS1
+  api_key: ${LLM_API_KEY:-sk-replace-me}
   base_url: https://api.zetatechs.com/v1
 
 upload:
