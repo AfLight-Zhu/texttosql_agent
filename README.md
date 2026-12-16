@@ -1,5 +1,11 @@
 # 智慧问数 — Text-to-SQL 智能数据查询代理
 
+![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agent-orange)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST-green)
+![Vue](https://img.shields.io/badge/Vue-3-brightgreen)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 > 用自然语言提问，AI 自动理解、查询并可视化数据。
 
 ## 📋 项目简介
@@ -292,3 +298,34 @@ npm run dev
 - `metric_info` — 指标定义 (含口径/计算逻辑)
 - `column_metric` — 列与指标的关联
 - `upload_file` — 上传文件记录
+
+## ✅ 测试
+
+仓库提供无需 Docker、MySQL、Qdrant、Elasticsearch 或 API Key 的离线检查。在仓库根目录执行：
+
+```bash
+# 语法编译检查（只编译，不导入外部依赖）
+python -m compileall -q data-agent/app
+
+# 纯标准库单元测试：文档完整性、配置模板安全性、Prompt 纯函数、图节点定义
+python -m unittest discover -s data-agent/tests -v
+```
+
+这两条命令也是 `.github/workflows/ci.yml` 在 push / PR 时执行的检查项。
+端到端功能验证需要按「快速启动」拉起完整环境，参见 [演示材料说明](docs/demo/README.md)。
+
+## 🎬 演示材料
+
+[docs/demo/README.md](docs/demo/README.md) 给出了 5 条真实样例问题、启动步骤摘要、
+`curl` 调用 `/api/query` 的示例，以及**待补真实运行截图**的清单。
+当前仓库不包含演示截图，请在真实环境跑通后再补充，不要使用生成图代替。
+
+## 🙏 致谢
+
+本项目站在以下开源项目与模型的肩膀上：LangGraph、LangChain、FastAPI、Qdrant、
+Elasticsearch、BGE、Vue 3、ECharts、jieba 等。各项目的官网、仓库地址与许可证
+见 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)。
+
+## 📄 许可证
+
+本项目采用 [MIT License](LICENSE) 开源。
