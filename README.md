@@ -311,7 +311,7 @@ python -m compileall -q data-agent/app
 python -m unittest discover -s data-agent/tests -v
 ```
 
-这两条命令也是 `ci/github-actions/ci.yml` 在 push / PR 时执行的检查项。
+这两条命令也是 `ci/github-actions/ci.yml` 中定义的检查项（按文件内说明启用后，会在 push / PR 时自动执行）。
 端到端功能验证需要按「快速启动」拉起完整环境，参见 [演示材料说明](docs/demo/README.md)。
 
 ## 🎬 演示材料
